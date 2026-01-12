@@ -32,6 +32,26 @@ function sf_remap(coords, stage_name, mouse = false) {
       origin: [2177, 1887],
       scale_factor: 0.0603
     },
+	india1: {
+      origin: [1973, 2568],
+      scale_factor: 0.1269
+    },
+	india2: {
+      origin: [2283, 1898],
+      scale_factor: 0.146
+    },
+	prague1: {
+      origin: [2675, 1967],
+      scale_factor: 0.151
+    },
+	prague2: {
+      origin: [1972, 2354],
+      scale_factor: 0.136
+    },
+	canada2: {
+		origin: [2132, 1784],
+		scale_factor: 0.131
+	},
   };
   const origin = origins[stage_name].origin;
   const scale_factor = origins[stage_name].scale_factor;
@@ -52,6 +72,11 @@ var MapNames = {
   canada1: 'canada1',
   blimp: 'blimp',
   cairo: 'cairo',
+  india1: 'india1',
+  india2: 'india2',
+  prague1: 'prague1',
+  prague2: 'prague2',
+  canada2: 'canada2',
 };
 
 var mapsPlaceholder = [];
@@ -276,8 +301,13 @@ this.colorPicker.addTo(map);
       menu.innerHTML = '<ul>' +
         '<li class=' + ( stage_name == 'paris' ? '"selected"' : '""' ) + ' onclick="loadMap(\'paris\')">Paris</li>' +
         '<li class=' + ( stage_name == 'canada1' ? '"selected"' : '""' ) + ' onclick="loadMap(\'canada1\')">Nunavut Bay</li>' +
-        '<li class=' + ( stage_name == 'blimp' ? '"selected"' : '""' ) + ' onclick="loadMap(\'blimp\')">Blimp</li>' +
-        '<li class=' + ( stage_name == 'cairo' ? '"selected"' : '""' ) + ' onclick="loadMap(\'cairo\')">Cairo</li></ul>';
+        '<li class=' + ( stage_name == 'blimp' ? '"selected"' : '""' ) + ' onclick="loadMap(\'blimp\')">Arpeggio\'s Blimp</li>' +
+        '<li class=' + ( stage_name == 'cairo' ? '"selected"' : '""' ) + ' onclick="loadMap(\'cairo\')">Cairo</li>' +
+        '<li class=' + ( stage_name == 'india1' ? '"selected"' : '""' ) + ' onclick="loadMap(\'india1\')">Rajan\'s Palace</li>' +
+        '<li class=' + ( stage_name == 'india2' ? '"selected"' : '""' ) + ' onclick="loadMap(\'india2\')">Spice Temple</li>' +
+        '<li class=' + ( stage_name == 'prague1' ? '"selected"' : '""' ) + ' onclick="loadMap(\'prague1\')">Contessa\'s Jail</li>' +
+        '<li class=' + ( stage_name == 'prague2' ? '"selected"' : '""' ) + ' onclick="loadMap(\'prague2\')">Contessa\'s Castle</li>' +
+        '<li class=' + ( stage_name == 'canada2' ? '"selected"' : '""' ) + ' onclick="loadMap(\'canada2\')">Lumber Camp</li></ul>';
       return menu;
     },
 
