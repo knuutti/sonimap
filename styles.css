@@ -204,4 +204,5 @@ pre {
 	box-shadow: rgba(0,0,0,.2) 2px 2px 4px;
 }
 #coordinates>div:hover {
-	background-color: rgba(220,220,220,.8);
+	background-color: rgba(95, 95, 95, 0.8);
+}

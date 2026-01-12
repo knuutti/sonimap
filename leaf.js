@@ -16,29 +16,21 @@ function sf_remap(coords, stage_name, mouse = false) {
    * returns latlng object
    * * * * * * * * * * * * * * * * * * * * * * * */
   const origins = {
-    w1r03: {
-      origin: [1105, 2861],
-      scale_factor: 1.433
+    paris: {
+      origin: [1973, 2130],
+      scale_factor: 0.1406
     },
-    w2r01: {
-      origin: [2223, 2122],
-      scale_factor: 1.2573
+    canada1: {
+      origin: [2197, 1912],
+      scale_factor: 0.1418
     },
-    w3r01: {
-      origin: [2040, 2045],
-      scale_factor: 1.007
+	blimp: {
+      origin: [2038, 2067],
+      scale_factor: 0.136
     },
-    w1r05: {
-      origin: [2029, 1661],
-      scale_factor: 1.0796
-    },
-    w1r04: {
-      origin: [2040, 706],
-      scale_factor: 0.9761
-    },
-    w1r06: {
-      origin: [2040, 706],
-      scale_factor: 0.9761
+	cairo: {
+      origin: [2177, 1887],
+      scale_factor: 0.0603
     },
   };
   const origin = origins[stage_name].origin;
@@ -56,12 +48,10 @@ function sf_remap(coords, stage_name, mouse = false) {
 }
 
 var MapNames = {
-  kronos: 'w1r03',
-  ares: 'w2r01',
-  chaos: 'w3r01',
-  rhea: 'w1r05',
-  ouranos: 'w1r04',
-  another: 'w1r06',
+  paris: 'paris',
+  canada1: 'canada1',
+  blimp: 'blimp',
+  cairo: 'cairo',
 };
 
 var mapsPlaceholder = [];
@@ -69,37 +59,6 @@ L.Map.addInitHook(function() {
   mapsPlaceholder.push(this); // Use whatever global scope variable you like.
 });
 
-const cyberStages = {"w6d01": {"Stage":"1-1", "RingMission": 150, "Time": 43,"ExtremeTime": 40},
-"w6d02": {"Stage":"1-4", "RingMission": 20, "Time": 75,"ExtremeTime": 60},
-"w6d03": {"Stage":"2-6", "RingMission": 100, "Time": 145,"ExtremeTime": 92},
-"w6d04": {"Stage":"3-1", "RingMission": 20, "Time": 120,"ExtremeTime": 87},
-"w6d05": {"Stage":"2-1", "RingMission": 30, "Time": 100,"ExtremeTime": 62},
-"w6d06": {"Stage":"1-6", "RingMission": 50, "Time": 75,"ExtremeTime": 70},
-"w6d07": {"Stage":"3-5", "RingMission": 90, "Time": 65,"ExtremeTime": 56},
-"w6d08": {"Stage":"3-2", "RingMission": 30, "Time": 80,"ExtremeTime": 65},
-"w6d09": {"Stage":"3-4", "RingMission": 30, "Time": 80,"ExtremeTime": 66},
-"w6d10": {"Stage":"4-5", "RingMission": 180, "Time": 90,"ExtremeTime": 62},
-"w7d01": {"Stage":"4-3", "RingMission": 70, "Time": 100,"ExtremeTime": 73},
-"w7d02": {"Stage":"2-3", "RingMission": 90, "Time": 55,"ExtremeTime": 43},
-"w7d03": {"Stage":"3-7", "RingMission": 80, "Time": 100,"ExtremeTime": 70},
-"w7d04": {"Stage":"1-5", "RingMission": 40, "Time": 75,"ExtremeTime": 50},
-"w7d05": {"Stage":"4-8", "RingMission": 15, "Time": 30,"ExtremeTime": 23},
-"w7d06": {"Stage":"2-4", "RingMission": 75, "Time": 70,"ExtremeTime": 42},
-"w7d07": {"Stage":"4-6", "RingMission": 40, "Time": 90,"ExtremeTime": 78},
-"w7d08": {"Stage":"4-1", "RingMission": 130, "Time": 105,"ExtremeTime": 89},
-"w8d01": {"Stage":"1-2", "RingMission": 80, "Time": 55,"ExtremeTime": 55},
-"w8d02": {"Stage":"3-3", "RingMission": 25, "Time": 115,"ExtremeTime": 94},
-"w8d03": {"Stage":"2-2", "RingMission": 30, "Time": 55,"ExtremeTime": 34},
-"w8d04": {"Stage":"2-5", "RingMission": 30, "Time": 70,"ExtremeTime": 55},
-"w8d05": {"Stage":"2-7", "RingMission": 30, "Time": 90,"ExtremeTime": 58},
-"w8d06": {"Stage":"3-6", "RingMission": 30, "Time": 175,"ExtremeTime": 128},
-"w9d02": {"Stage":"4-2", "RingMission": 120, "Time": 75,"ExtremeTime": 65},
-"w9d03": {"Stage":"4-4", "RingMission": 150, "Time": 160,"ExtremeTime": 123},
-"w9d04": {"Stage":"1-3", "RingMission": 80, "Time": 60,"ExtremeTime": 37},
-"w9d05": {"Stage":"4-7", "RingMission": 80, "Time": 90,"ExtremeTime": 62},
-"w9d06": {"Stage":"1-7", "RingMission": 50, "Time": 85,"ExtremeTime": 55},
-"w9d07": {"Stage":"4-9", "RingMission": 120, "Time": 75,"ExtremeTime": 59}
-};
 	function sf_multi_remap(points, stage_name) {
 		let remappedPoints = [];
 		points.forEach((point) => {
@@ -315,12 +274,10 @@ this.colorPicker.addTo(map);
     onAdd: function() {
       var menu = L.DomUtil.create('div', 'menu');
       menu.innerHTML = '<ul>' +
-				'<li class=' + ( stage_name == 'w1r03' ? '"selected"' : '""' ) + ' onclick="loadMap(\'w1r03\')">Kronos</li>' +
-        '<li class=' + ( stage_name == 'w2r01' ? '"selected"' : '""' ) + ' onclick="loadMap(\'w2r01\')">Ares</li>' +
-        '<li class=' + ( stage_name == 'w3r01' ? '"selected"' : '""' ) + ' onclick="loadMap(\'w3r01\')">Chaos</li>' +
-        '<li class=' + ( stage_name == 'w1r05' ? '"selected"' : '""' ) + ' onclick="loadMap(\'w1r05\')">Rhea</li>' +
-        '<li class=' + ( stage_name == 'w1r04' ? '"selected"' : '""' ) + ' onclick="loadMap(\'w1r04\')">Ouranos</li>'+
-        '<li class=' + ( stage_name == 'w1r06' ? '"selected"' : '""' ) + ' onclick="loadMap(\'w1r06\')">Another</li></ul>';
+        '<li class=' + ( stage_name == 'paris' ? '"selected"' : '""' ) + ' onclick="loadMap(\'paris\')">Paris</li>' +
+        '<li class=' + ( stage_name == 'canada1' ? '"selected"' : '""' ) + ' onclick="loadMap(\'canada1\')">Nunavut Bay</li>' +
+        '<li class=' + ( stage_name == 'blimp' ? '"selected"' : '""' ) + ' onclick="loadMap(\'blimp\')">Blimp</li>' +
+        '<li class=' + ( stage_name == 'cairo' ? '"selected"' : '""' ) + ' onclick="loadMap(\'cairo\')">Cairo</li></ul>';
       return menu;
     },
 
@@ -335,14 +292,14 @@ this.colorPicker.addTo(map);
     onAdd: function() {
       var latlng = L.DomUtil.create('div', 'mouseposition');
       this._latlng = latlng;
-      this._latlng.innerHTML = "X,Z: 0, 0";
+      this._latlng.innerHTML = "X,Y: 0, 0";
       return latlng;
     },
 
     updateHTML: function(lat, lng) {
-      const [x, z] = sf_remap([lng, lat], stage_name, true);
+      const [z, x] = sf_remap([lng, lat], stage_name, true);
       var latlng = x + "," + z;
-      this._latlng.innerHTML = "X,Z: " + latlng;
+      this._latlng.innerHTML = "X,Y: " + latlng;
     }
   });
   this.position = new position();
@@ -362,17 +319,8 @@ L.Control.textbox = L.Control.extend({
 			
 		var text = L.DomUtil.create('div');
 		text.id = "title";
-		text.innerHTML = "<h1>SoniMap</h1>";
-		text.innerHTML += "<p style='text-align: center;'>Yet another Sonic Frontiers map. v0.6.7</p>";
-		text.innerHTML += "<h2>Instructions</h2>";
-		text.innerHTML += "<p>Choose a map from the lower-left Map menu. Then, enable objects from the Object Selector menu on the right.</p>";
-		text.innerHTML += "<h2>Limitations</h2>";
-		text.innerHTML += "<p>All map data has been extracted from .gedits with <a href='https://github.com/Radfordhound/HedgeLib'>HedgeLib</a>. " +
-				"Object coordinates should be accurate, but map placement may vary slightly due to not understanding map bounds and scaling.</p>";
-		text.innerHTML += "<h2>Comments?</h2>";
-		text.innerHTML += "<p>Message tashi on the Sonic Frontiers Speedrunning discord with any comments or questions.</p>";
-		text.innerHTML += "<p>Thanks to everyone at the Sonic Frontiers Speedrunning discord.</p>";
-		text.innerHTML += "<p><a href='https://github.com/tashiww/sonimap' target='_blank'>Source code</a></p>";
+		text.innerHTML = "<h1>SlyMap</h1>";
+		text.innerHTML += "<p style='text-align: center;'>Maps rendered by Knuutti. Webpage layout by SoniMap.</p>";
 		return text;
 		},
 
@@ -408,7 +356,7 @@ L.Control.textbox = L.Control.extend({
   this.coordinates.addTo(map);
 
 
-  var img = L.imageOverlay('./base_img/' + stage_name + '.webp', bounds);
+  var img = L.imageOverlay('./base_img/' + stage_name + '.png', bounds);
   img.addTo(map);
 
   get_marker_data(map, stage_name);
@@ -432,7 +380,7 @@ function getLinearDistance(pointA, pointB) {
             // Marker - add lat/long
             if (layer instanceof L.Marker || layer instanceof L.CircleMarker) {
 				const currentLatlng = layer.getLatLng();
-				return 'X,Z: ' + sf_remap([currentLatlng.lng, currentLatlng.lat], stage_name, true).toString();
+				return 'X,Y: ' + sf_remap([currentLatlng.lng, currentLatlng.lat], stage_name, true).reverse().toString();
 
             // Circle - lat/long, radius
             } else if (layer instanceof L.Circle) {
@@ -508,111 +456,22 @@ async function get_marker_data(map, stage_name) {
   }
 
 	function getMarker(item, file) {
-		let medalIcon, strayIcon;
-	switch(stage_name) {
-		case 'w1r03':
-			medalIcon = './icons/character_04.png';
-			strayIcon = './icons/cockpit_08.png';
-			break;
-		case 'w2r01':
-			medalIcon = './icons/character_05.png';
-			strayIcon = './icons/cockpit_07.png';
-			break;
-		case 'w3r01':
-			medalIcon = './icons/character_06.png';
-			strayIcon = './icons/cockpit_06.png';
-			break;
-		case 'w1r04':
-			medalIcon = './icons/character_04.png';
-			strayIcon = './icons/cockpit_08.png';
-			break;
-	}
-
 
   const iconList = {
-    Portal: {
-      iconUrl: './icons/character2_04.png',
-    },
-    Kodama: {
-      iconUrl: './icons/map4_00.png',
-    },
-    Ring: {
-      iconUrl: './icons/character_12.png',
-    },
-    FishingPortal: {
-      iconUrl: './icons/map4_20.png',
-    },
-    KodamaElder: {
-      iconUrl: './icons/map4_01.png',
-    },
-    KodamaHermit: {
-      iconUrl: './icons/map4_02.png',
-    },
-    StorageKey: {
-      iconUrl: './icons/character_10.png',
-    },
-    PortalBit: {
-      iconUrl: './icons/character_01.png',
-    },
-    Amy: {
-      iconUrl: './icons/character2_00.png',
-    },
-    Amy_main: {
-      iconUrl: './icons/character2_00_colored.png',
-    },
-    Knuckles: {
-      iconUrl: './icons/character2_01.png',
-    },
-    Knuckles_main: {
-      iconUrl: './icons/character2_01_colored.png',
-    },
-	  ChaosEmeraldStorage: { iconUrl: './icons/character2_05.png', },
-    Tails: { iconUrl: './icons/character2_02.png', },
-    Tails_main: { iconUrl: './icons/character2_02_colored.png', },
-    SequenceItem: { iconUrl: strayIcon, },
-    Gismo_atk: { iconUrl: './icons/character_08.png', },
-    Gismo_def: { iconUrl: './icons/character_07.png', },
-    Gismo_exp: { iconUrl: './icons/character_09.png', },
-    Gismo_rings: { iconUrl: './icons/character_12.png', },
-    DroppedItem: { iconUrl: medalIcon, },
-    StartPosition: { iconUrl: './icons/cockpit_12.png', },
-    GiantTower: {
-      iconUrl: './icons/character2_15.png',
-    },
-    FishCoin: {
-      iconUrl: './icons/character_02.png',
-    },
-    Sage: { iconUrl: './icons/character2_03.png', },
-    Sage_main: { iconUrl: './icons/character2_03_colored.png', },
+    Bottle_main: { iconUrl: './icons/bottle.png', },
   };
 
 
 		if (!item.position) {
 			return;
 		}
-	const coords = sf_remap([item?.position[0], -item?.position[2]], stage_name);
+	const coords = sf_remap([item?.position[0], -item?.position[1]], stage_name);
 		let valid_image = true;
 		  var iconUrl = item.parameters?.purposeOfUse == 'Normal' ? iconList[item.type + '_main']?.iconUrl : iconList[item.type]?.iconUrl;
 		if (!iconUrl) {
 			// circle marker path
 			var radius = 8;
 			let color = colorList[item.type];
-			if (item.type == 'QuestBox') {
-				const qty = item.parameters.heightBoxNum * item.parameters.SideBoxNum * 
-					item.parameters.depthBoxNum * item.parameters.dropItemParam.dropNum;
-				radius = qty / 4;
-				switch(item.parameters.size) {
-					case "SMALL":
-						color = '#FFFF00';
-						break;
-					case "LARGE":
-						color = '#AA00AA';
-						break;
-					case "MIDDLE":
-						color = '#0000FF';
-						break;
-				}
-			}
 			if (item.type == 'AirFloor') {
 				return;
 			}
@@ -694,6 +553,28 @@ async function get_marker_data(map, stage_name) {
 		return [bottomLeftVertex, topLeftVertex, topRightVertex, bottomRightVertex];
 	}
 	function getRectangle(item, color) {
+		// Handle custom polygons with vertices
+		if (item.parameters?.vertices && Array.isArray(item.parameters.vertices)) {
+			const vertices = item.parameters.vertices.map(vertex => {
+				const worldX = item.position[0] + vertex[0];
+				const worldZ = item.position[2] + vertex[1];
+				return sf_remap([worldX, -worldZ], stage_name);
+			});
+			const tooltip = "Custom Polygon: " + item.type;
+			return new L.polygon(vertices, {color: color, weight: 1}).bindPopup(tooltip);
+		}
+		
+		// Handle lines/polylines with points
+		if (item.parameters?.points && Array.isArray(item.parameters.points)) {
+			const points = item.parameters.points.map(point => {
+				const worldX = item.position[0] + point[0];
+				const worldZ = item.position[2] + point[1];
+				return sf_remap([worldX, -worldZ], stage_name);
+			});
+			const tooltip = "Line: " + item.type;
+			return new L.polyline(points, {color: color, weight: 3}).bindPopup(tooltip);
+		}
+		
 		if (!item.parameters.extents && (!item.parameters.size ||  !Array.isArray(item.parameters.size) || item.parameters.size.length != 3)){
 			if (item.type != 'AirFloor') {
 			return;
@@ -734,15 +615,15 @@ async function get_marker_data(map, stage_name) {
 }
 
 function getPopup(item, filename) {
-		var model = item.parameters.name ? '<p><span class="emphasize">model: </span>' + item.parameters.name + '</p>' : '';
-		var contents = item.parameters?.dropItemParam?.dropItem ? '<p><span class="emphasize">contents: </span>' + item.parameters.dropItemParam.dropItem + '</p>' : '';
-		var dimensions = Array.isArray(item.parameters?.size) ? '<p><span class="emphasize">dimensions: </span>' + item.parameters.size.join(', ') + '</p>' : '';
-	var cyberInfo = item.parameters?.stageCode ? '<pre>'+ JSON.stringify(cyberStages[item.parameters.stageCode]) + '</pre>' : '';
-		var quantity = '';
-		if (item?.parameters.dropItemParam?.dropItem == 'RING') {
-			quantity = '<p><span class="emphasize">quantity: </span>' + 
-							(parseInt(item.parameters.dropItemParam.dropNum) + item.parameters.dropItemParam.dropSuperRingNum*10) + ' rings (' + item.parameters.dropItemParam.dropSuperRingNum + ' big, ' + item.parameters.dropItemParam.dropNum + ' small)</p>';
-		}
+	var model = item.parameters.name ? '<p><span class="emphasize">model: </span>' + item.parameters.name + '</p>' : '';
+	var contents = item.parameters?.dropItemParam?.dropItem ? '<p><span class="emphasize">contents: </span>' + item.parameters.dropItemParam.dropItem + '</p>' : '';
+	var dimensions = Array.isArray(item.parameters?.size) ? '<p><span class="emphasize">dimensions: </span>' + item.parameters.size.join(', ') + '</p>' : '';
+
+	var quantity = '';
+	if (item?.parameters.dropItemParam?.dropItem == 'RING') {
+		quantity = '<p><span class="emphasize">quantity: </span>' + 
+						(parseInt(item.parameters.dropItemParam.dropNum) + item.parameters.dropItemParam.dropSuperRingNum*10) + ' rings (' + item.parameters.dropItemParam.dropSuperRingNum + ' big, ' + item.parameters.dropItemParam.dropNum + ' small)</p>';
+	}
 	else if (item.type == 'QuestBox') {
 			quantity = '<p><span class="emphasize">quantity: </span>' + item.parameters.heightBoxNum * item.parameters.SideBoxNum * item.parameters.depthBoxNum * item.parameters.dropItemParam.dropNum;
 	}
@@ -757,8 +638,7 @@ return (
                 Math.round(item.position[0]) + ", " + Math.round(item.position[1]) + ", " +
                 Math.round(item.position[2]) + '</p>' +
                 '<p><span class="emphasize">file:</span> ' + filename + "</p>" +
-				cyberInfo + 
-				model + 
+
 				contents +
 				quantity +
 				dimensions + '<pre>'+ JSON.stringify(item, null, 2) + '</pre>'
@@ -781,24 +661,6 @@ return (
 				if(!item.position) {
 					return;
 				}
-			if (item.parameters?.dropItemParam?.dropItem) {
-				switch(item.parameters.dropItemParam.dropItem) {
-					case "SKILL_PIECE":
-						item.type = "Gismo_exp";
-						break;
-					case "RING":
-						item.type = "Gismo_rings";
-						break;
-					case "GUARD_SEED":
-						item.type = "Gismo_def";
-						break;
-					case "POWER_SEED":
-						item.type = "Gismo_atk";
-						break;
-
-				}
-
-			}
 			if (item.parameters?.type) {
 				item.type += " " + item.parameters.type;
 			}
@@ -880,20 +742,19 @@ return (
 		const markerArray = searchParams.getAll('markers');
 		searchParams.delete('markers');
 		markerArray.forEach(function(marker) {
-			if (marker != layerName) {
+			if (decodeURIComponent(marker) != layerName) {
 				searchParams.append('markers', marker);
 			}
-		let selectedMarkers = searchParams.getAll('markers');
-		  addLayerInfoControl(map, layerList, selectedMarkers, colorList);
-
 		});
+		
+		let selectedMarkers = searchParams.getAll('markers').map(layerName => decodeURIComponent(layerName));
+		addLayerInfoControl(map, layerList, selectedMarkers, colorList);
 
 		if (markerArray.length == 1) {
-
-	$('#layerinfo').remove();
+			$('#layerinfo').remove();
 		}
-    var newRelativePathQuery = window.location.pathname + '?' + searchParams.toString();
-    history.pushState(null, '', newRelativePathQuery);
+		var newRelativePathQuery = window.location.pathname + '?' + searchParams.toString();
+		history.pushState(null, '', newRelativePathQuery);
 	},
 });
 }).catch((error) => {
@@ -924,11 +785,6 @@ async function addControl(map, markers) {
     collapsed: false,
     sortLayers: true,
   }).addTo(map);
-}
-
-
-function setMap(name) {
-  loadImage(name);
 }
 
 function resetMarkers(map, layers, selectedLayerNames) {
@@ -989,7 +845,7 @@ function addLayerInfoControl(map, layers, selectedLayerNames, colorList=null) {
 }
 
 const searchParams = new URLSearchParams(window.location.search);
-const stage_name = MapNames[searchParams.get('map')] ?? 'w1r03';
+const stage_name = MapNames[searchParams.get('map')] ?? 'paris';
 
 loadMap(stage_name);
 
